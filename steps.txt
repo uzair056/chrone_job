@@ -1,0 +1,35 @@
+Sabse pehle humne Laravel me ek mail create ki using php artisan make:mail UserMail.
+
+Uske baad email ka blade file resources/views/emails/user-mail.blade.php me banaya jisme simple 
+ 
+Hello Bhai content likha. Phir app/Mail/UserMail.php file me email ka subject Hello set kiya aur 
+ 
+blade view connect ki.
+
+Uske baad humne ek command create ki using php artisan make:command SendUsersEmail. Command file 
+
+app/Console/Commands/SendUsersEmail.php me command signature app:send-users-email set ki aur
+
+required imports lagaye jese User, Mail, aur UserMail. Phir User::all() se saare users fetch kiye
+ 
+aur foreach loop laga kar har user ke email par Mail::to($user->email)->send(new UserMail()) ke 
+  
+through mail bheji.
+
+Uske baad scheduler setup ki gayi. Important baat ye thi ke scheduler routes/web.php me nahi lagti,
+
+balke routes/console.php me lagti h. Wahan Schedule::command('app:send-users-email')->everySecond();
+ 
+likha gaya taake command har second run ho.
+
+Phir .env file me SMTP setup ki gayi jisme Gmail SMTP use hua. 
+
+MAIL_MAILER=smtp, MAIL_HOST=smtp.gmail.com, Gmail email aur Google App Password set kiya gaya. 
+
+Normal Gmail password use nahi hota, Google App Password use hota h.
+
+Uske baad Laravel cache clear ki using php artisan optimize:clear. Finally scheduler run ki
+
+using php artisan schedule:work. Iske baad scheduler continuously command run karti rahi, 
+ 
+users table se emails fetch hoti rahi aur har user ko automatically email send hoti rahi.
